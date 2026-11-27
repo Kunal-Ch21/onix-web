@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
-  "notes": "Learn Mode click-to-expand values, resizable split, canvas PNG export, binary .onix format and the Big-O hover for every language.",
+  "version": "0.4.5",
+  "notes": "Per-file .onix canvas instances (no cross-tab bleed), deleted-file data retention with VS Code-style Ctrl+S re-create, recreate restores remembered content, free-canvas algorithm builder with port-drag connections, same-level arrows fixed, valueless nodes filtered from the visualizer, clickable breadcrumbs, sticky scroll.",
   "url": "https://onix-learners.vercel.app/download/onix-installer.exe"
 }
