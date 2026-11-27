@@ -314,7 +314,7 @@
   <div class="glow glow2"></div>
   <div class="wrap hero">
     <div>
-      <div class="chip reveal"><span class="dot"></span> v1.4.2 · stable release for Windows</div>
+      <div class="chip reveal"><span class="dot"></span> <span data-onix-ver>v0.4.5</span> · stable release for Windows</div>
       <h1 class="reveal" style="--d:.05s">The IDE that<br><span class="grad">teaches you Big-O</span><br>while you code.</h1>
       <p class="sub reveal" style="--d:.12s">O(n)ix Studio is a native desktop IDE with a live complexity analyzer, a
         <b>.onix visual canvas</b>, and a step-by-step <b>Learn Mode</b> that traces your code line by line —
@@ -575,7 +575,7 @@
 <section id="download">
   <div class="wrap">
     <div class="dlcard reveal">
-      <div class="ver">v1.4.2 · latest</div>
+      <div class="ver"><span data-onix-ver>v0.4.5</span> · latest</div>
       <div class="dllogo" data-logo="72"></div>
       <div class="kicker" style="margin-bottom:10px">Get O(n)ix Studio</div>
       <div class="dlbig">Download for Windows</div>
@@ -797,6 +797,23 @@
     document.getElementById('lmback').onclick = () => { if (idx >= 0) idx--; render(); };
     document.getElementById('lmreset').onclick = () => { idx = -1; render(); };
     render();
+  })();
+</script>
+<script>
+  /* Live version: read the updater manifest (app/version, same origin) so the
+     page always shows the real latest release — no more hardcoded vXX chips. */
+  (function () {
+    try {
+      fetch("app/version", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (m) {
+          var v = m && typeof m.version === "string" ? m.version.trim() : "";
+          if (!/^[0-9A-Za-z.\-+]{1,24}$/.test(v)) return;
+          var nodes = document.querySelectorAll("[data-onix-ver]");
+          for (var i = 0; i < nodes.length; i++) nodes[i].textContent = "v" + v;
+        })
+        .catch(function () { /* keep the static fallback text */ });
+    } catch (e) { /* keep the static fallback text */ }
   })();
 </script>
 </body>
