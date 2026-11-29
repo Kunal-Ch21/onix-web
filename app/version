@@ -1,5 +1,5 @@
 {
-  "version": "0.4.6",
+  "version": "0.5.0",
   "notes": "Per-file .onix canvas instances (no cross-tab bleed), deleted-file data retention with VS Code-style Ctrl+S re-create, recreate restores remembered content, free-canvas algorithm builder with port-drag connections, same-level arrows fixed, valueless nodes filtered from the visualizer, clickable breadcrumbs, sticky scroll.",
   "url": "https://onix-learners.vercel.app/download/onix-installer.exe"
 }
